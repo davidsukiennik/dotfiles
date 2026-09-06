@@ -1,0 +1,11 @@
+gui:
+  theme:
+    activeBorderColor:
+      - green
+      - bold
+  nerdFontVersion: "3"
+  showIcons: true
+git:
+  diffRenderers:
+    - colorArg: always
+      command: delta --paging=never --color-only --light --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
