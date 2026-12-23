@@ -1,2 +1,2 @@
-export EDITOR=nvim
+. "$HOME/.config/shell/env.sh"
 
