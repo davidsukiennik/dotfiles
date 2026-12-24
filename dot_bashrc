@@ -1,0 +1,44 @@
+# Source global definitions
+[ -f /etc/bashrc ] && . /etc/bashrc
+
+. ~/.config/shell/env.sh
+
+if [ -d ~/.bashrc.d ]; then
+  for rc in ~/.bashrc.d/*; do
+    if [ -f "$rc" ]; then
+      . "$rc"
+    fi
+  done
+fi
+unset rc
+
+# non-interactive shells stop here
+[[ $- == *i* ]] || return 0
+
+# history
+mkdir -p "$XDG_STATE_HOME/bash"
+HISTFILE="$XDG_STATE_HOME/bash/history"
+HISTSIZE=100000
+HISTFILESIZE=200000
+HISTCONTROL=ignoreboth
+HISTIGNORE='ls:ll:cd:..:exit:clear'
+shopt -s histappend checkwinsize globstar
+PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}history -a"
+
+# readline: vi mode with a visible mode indicator
+set -o vi
+bind 'set show-mode-in-prompt on'
+bind 'set vi-ins-mode-string "(ins) "'
+bind 'set vi-cmd-mode-string "(cmd) "'
+bind 'set completion-ignore-case on'
+bind 'set show-all-if-ambiguous on'
+bind -m vi-insert '"\e[A": history-search-backward'
+bind -m vi-insert '"\e[B": history-search-forward'
+bind 'set colored-stats on'
+bind 'set colored-completion-prefix on'
+shopt -s autocd
+
+# Bluefin bling: aliases + starship/zoxide/direnv/mise
+[ -r /usr/share/ublue-os/bling/bling.sh ] && . /usr/share/ublue-os/bling/bling.sh
+# shared setup: fallback hooks on non-Bluefin, plus your own aliases
+[ -r "$XDG_CONFIG_HOME/shell/interactive.sh" ] && . "$XDG_CONFIG_HOME/shell/interactive.sh"

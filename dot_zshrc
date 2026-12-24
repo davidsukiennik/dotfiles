@@ -1,43 +1,20 @@
-export HISTFILE="$XDG_STATE_HOME"/zsh/history
-HISTSIZE=1000
-SAVEHIST=1000
+# ~/.zshrc — optional thin zsh; environment comes from .zshenv
+[[ -o interactive ]] || return
+
+export HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
+HISTSIZE=1000000
+SAVEHIST=1000000
+
+setopt hist_ignore_dups hist_ignore_space hist_reduce_blanks hist_verify
+setopt inc_append_history share_history extended_history
+setopt autocd
+
+autoload -Uz compinit
+compinit -d "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-${HOST}"
+
 bindkey -v
+export KEYTIMEOUT=1
 
-setopt correct
-setopt hist_ignore_all_dups # remove older duplicate entries from history
-setopt hist_reduce_blanks # remove superfluous blanks from history items
+[ -r /usr/share/ublue-os/bling/bling.sh ] && . /usr/share/ublue-os/bling/bling.sh
+[ -r "$XDG_CONFIG_HOME/shell/interactive.sh" ] && . "$XDG_CONFIG_HOME/shell/interactive.sh"
 
-zstyle ':completion:*' cache-path "$XDG_CACHE_HOME"/zsh/zcompcache
-
-alias vim=nvim
-alias bw="flatpak run --command=bw com.bitwarden.desktop"
-
-ZIM_HOME=${ZDOTDIR:-${HOME}}/.zim
-export XDG_BIN_HOME="$HOME/.local/bin"
-export XDG_CACHE_HOME="$HOME/.cache"
-export XDG_CONFIG_HOME="$HOME/.config"
-export XDG_DATA_HOME="$HOME/.local/share"
-export XDG_STATE_HOME="$HOME/.local/state"
-
-### bling.sh source start
-test -f /usr/share/ublue-os/bling/bling.sh && source /usr/share/ublue-os/bling/bling.sh
-### bling.sh source end
-
-## begin of zim section
-
-# Download zimfw plugin manager if missing.
-if [[ ! -e ${ZIM_HOME}/zimfw.zsh ]]; then
-  curl -fsSL --create-dirs -o ${ZIM_HOME}/zimfw.zsh \
-      https://github.com/zimfw/zimfw/releases/latest/download/zimfw.zsh
-fi
-# Install missing modules, and update ${ZIM_HOME}/init.zsh if missing or outdated.
-if [[ ! ${ZIM_HOME}/init.zsh -nt ${ZDOTDIR:-${HOME}}/.zimrc ]]; then
-  source ${ZIM_HOME}/zimfw.zsh init -q
-fi
-
-# Initialize modules.
-source ${ZIM_HOME}/init.zsh
-
-##end of zim section
-
-eval "$(starship init zsh)"
