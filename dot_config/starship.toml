@@ -3,22 +3,14 @@
 format = """
 [](red)\
 $os\
+$username\
 [](bg:peach fg:red)\
 $directory\
 [](bg:yellow fg:peach)\
 $git_branch\
 $git_status\
 [](fg:yellow bg:green)\
-$c\
-$rust\
-$golang\
-$nodejs\
-$bun\
-$php\
-$java\
-$kotlin\
-$haskell\
-$python\
+$all\
 [](fg:green bg:sapphire)\
 $conda\
 [](fg:sapphire bg:lavender)\
@@ -26,12 +18,15 @@ $time\
 [ ](fg:lavender)\
 $cmd_duration\
 $line_break\
+$jobs\
+$status\
+$shell\
 $character"""
 
 palette = 'catppuccin_mocha'
 
 [os]
-disabled = false
+disabled = true
 style = "bg:red fg:crust"
 
 [os.symbols]
@@ -59,7 +54,7 @@ RedHatEnterprise = "󱄛 "
 Void = " "
 
 [username]
-show_always = true
+show_always = false
 style_user = "bg:red fg:crust"
 style_root = "bg:red fg:crust"
 format = '[$user]($style)'
@@ -158,7 +153,6 @@ ignore_base = false
 
 [time]
 disabled = false
-time_format = "%R"
 style = "bg:lavender"
 format = '[[  $time ](fg:crust bg:lavender)]($style)'
 
@@ -168,7 +162,7 @@ disabled = true
 [character]
 disabled = false
 success_symbol = '[❯](bold fg:green)'
-error_symbol = '[❯](bold fg:red)'
+error_symbol = '[✖](bold fg:red)'
 vimcmd_symbol = '[❮](bold fg:green)'
 vimcmd_replace_one_symbol = '[❮](bold fg:lavender)'
 vimcmd_replace_symbol = '[❮](bold fg:lavender)'
@@ -179,7 +173,7 @@ show_milliseconds = true
 format = " in $duration "
 style = "bg:lavender"
 disabled = false
-show_notifications = true
+show_notifications = false
 min_time_to_notify = 45000
 
 [palettes.catppuccin_mocha]

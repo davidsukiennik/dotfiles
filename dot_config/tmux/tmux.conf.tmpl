@@ -15,8 +15,6 @@ setw -g mode-keys vi
 
 # pane borders
 set -g pane-border-lines heavy
-set -g pane-border-style "fg=#565f89"
-set -g pane-active-border-style "fg=#bb9af7"
 
 set-environment -g TMUX_PLUGIN_MANAGER_PATH "~/.tmux/plugins"
 
@@ -26,9 +24,9 @@ set -g @plugin 'tmux-plugins/tmux-sensible'
 set -g @plugin 'tmux-plugins/tmux-prefix-highlight'
 set -g @plugin 'tmux-plugins/tmux-yank'
 set -g @plugin 'tmux-plugins/tmux-pain-control'
-set -g @plugin 'catppuccin/tmux'
+set -g @plugin '{{ .theme.name }}/tmux'
 
-set -g @catppuccin_flavor "mocha"
+set -g @catppuccin_flavor "{{ .theme.darkflavor }}"
 set -g @catppuccin_window_status_style "rounded"
 run "${TMUX_PLUGIN_MANAGER_PATH}/catppuccin/tmux/catppuccin.tmux"
 

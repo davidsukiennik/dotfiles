@@ -1,0 +1,15 @@
+return {
+  {
+    "LazyVim/LazyVim",
+    opts = {
+      colorscheme = "{{ .theme.name }}",
+    },
+  },
+  {
+    "{{ .theme.name }}/nvim",
+    opts = {
+      flavour = "auto",
+      background = { light = "{{ .theme.lightflavor }}", dark = "{{ .theme.darkflavor }}" },
+    },
+  },
+}
