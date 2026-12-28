@@ -2,7 +2,7 @@
 if [ -n "${ZSH_VERSION:-}" ]; then _shell=zsh; else _shell=bash; fi
 
 command -v eza >/dev/null && alias ls='eza' ll='eza -l --icons=auto --group-directories-first'
-command -v bat >/dev/null && alias cat='bat --style=plain --pager=never'
+command -v bat >/dev/null && alias cat='bat --style=plain --paging=never'
 command -v nvim >/dev/null && alias vim='nvim'
 if command -v ug >/dev/null; then
   alias grep='ug' egrep='ug -E' fgrep='ug -F'
