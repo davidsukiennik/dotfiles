@@ -6,6 +6,7 @@ set -g renumber-windows on
 set -g default-terminal "tmux-256color"
 set -as terminal-features ",*:RGB"
 set -as terminal-features ",*:clipboard"
+set -g default-command "exec {{ .shell }}"
 set -g focus-events on           # nvim autoread / focus handling
 set -g escape-time 10            # removes ESC lag in nvim
 set -g history-limit 50000

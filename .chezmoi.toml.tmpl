@@ -1,9 +1,12 @@
 {{- $email := promptStringOnce . "email" "Email address" -}}
 {{- $name := promptStringOnce . "name" "Full name" -}}
+{{- $shells := list "bash" "zsh" -}}
+{{- $shell := promptChoiceOnce . "shell" "What is the preferred shell?" $shells -}}
 
 [data]
     email = {{ $email | quote }}
     name = {{ $name | quote }}
+    shell = {{ lookPath $shell | quote }}
 
 [merge]
     command = "nvim"
