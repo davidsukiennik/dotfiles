@@ -1,34 +1,71 @@
-set -g mouse on
+# Windows & panes
 set -g base-index 1
-set-window-option -g pane-base-index 1
+set -g pane-base-index 1
 set -g renumber-windows on
 
-set -g default-terminal "tmux-256color"
-set -as terminal-features ",*:RGB"
-set -as terminal-features ",*:clipboard"
-set -g default-command "exec {{ .shell }}"
-set -g focus-events on           # nvim autoread / focus handling
-set -g escape-time 10            # removes ESC lag in nvim
+# Terminal & clipboard
+set -s default-terminal "tmux-256color"
+set -as terminal-features ",*:RGB:clipboard"
+set -g default-shell "{{ .shell }}"
+set -s focus-events on # nvim autoread / focus handling
+set -s extended-keys on
+set -s extended-keys-format csi-u
+set -s set-clipboard on
+setw -g allow-passthrough on # images/notifications through tmux
+set -g set-titles on
+
+# Session & window behaviour
 set -g history-limit 50000
-set -g set-clipboard on
-set -g allow-passthrough on      # images/notifications through tmux
+setw -g monitor-activity on
+setw -g remain-on-exit failed-key # keep failed panes visible until keypress
+set -g display-time 2000
+
+# Copy mode & input
 setw -g mode-keys vi
+set -g status-keys vi
+setw -g copy-mode-line-numbers hybrid
 
-# pane borders
-set -g pane-border-lines heavy
+# Pane borders & indicators
+setw -g pane-border-lines heavy
+setw -g pane-border-status top
+setw -g pane-border-indicators both
 
-set-environment -g TMUX_PLUGIN_MANAGER_PATH "~/.tmux/plugins"
+# Key bindings
 
-# List of plugins
+## Scratch shell popup
+bind -N "scratch shell" S display-popup -E -w 80% -h 80% -d '#{pane_current_path}'
+
+## Reload config
+bind -N "reload config" R source-file ~/.config/tmux/tmux.conf \; display-message "Config reloaded"
+
+## Splits in current directory
+bind -N "split right" "#" split-window -h -c '#{pane_current_path}'
+bind -N "split down"  '"' split-window -v -c '#{pane_current_path}'
+
+## Pane navigation
+bind h select-pane -L
+bind j select-pane -D
+bind k select-pane -U
+bind l select-pane -R
+
+# Plugins & theme
+set-environment -g TMUX_PLUGIN_MANAGER_PATH "$HOME/.tmux/plugins"
+
 set -g @plugin 'tmux-plugins/tpm'
-set -g @plugin 'tmux-plugins/tmux-sensible'
-set -g @plugin 'tmux-plugins/tmux-yank'
-set -g @plugin 'tmux-plugins/tmux-pain-control'
 set -g @plugin '{{ .theme.name }}/tmux'
 
 set -g @catppuccin_flavor "{{ .theme.darkflavor }}"
-set -g @catppuccin_window_status_style "rounded"
-# run "${TMUX_PLUGIN_MANAGER_PATH}/tmux/catppuccin.tmux"
+
+set-hook -g client-dark-theme {
+  set -g @catppuccin_reset "true"
+  set -g @catppuccin_flavor "{{ .theme.darkflavor }}"
+  run "${TMUX_PLUGIN_MANAGER_PATH}/tmux/catppuccin.tmux"
+}
+set-hook -g client-light-theme {
+  set -g @catppuccin_reset "true"
+  set -g @catppuccin_flavor "{{ .theme.lightflavor }}"
+  run "${TMUX_PLUGIN_MANAGER_PATH}/tmux/catppuccin.tmux"
+}
 
 # Initialize TMUX plugin manager (keep this line at the very bottom of tmux.conf)
 run -b '~/.tmux/plugins/tpm/tpm'
