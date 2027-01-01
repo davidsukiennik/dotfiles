@@ -1,7 +1,7 @@
 # ~/.zshrc — optional thin zsh; environment comes from .zshenv
 [[ -o interactive ]] || return
 
-export HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
+HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
 HISTSIZE=1000000
 SAVEHIST=1000000
 
@@ -14,7 +14,7 @@ autoload -Uz compinit
 compinit -d "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-${HOST}"
 
 bindkey -v
-export KEYTIMEOUT=1
+KEYTIMEOUT=1
 
 [ -r "$XDG_CONFIG_HOME/shell/interactive.sh" ] && . "$XDG_CONFIG_HOME/shell/interactive.sh"
 

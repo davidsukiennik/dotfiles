@@ -38,5 +38,4 @@ bind 'set colored-stats on'
 bind 'set colored-completion-prefix on'
 shopt -s autocd
 
-# shared setup: fallback hooks on non-Bluefin, plus your own aliases
 [ -r "$XDG_CONFIG_HOME/shell/interactive.sh" ] && . "$XDG_CONFIG_HOME/shell/interactive.sh"
